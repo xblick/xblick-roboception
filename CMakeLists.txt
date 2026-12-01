@@ -6,7 +6,7 @@
 # Targets: xblick-roboception (the camera node), test_rc_offline (no camera needed; ctest). Installs the library as
 # the CMake package xblick_rc (xblick_rc::xblick_rc), for programs that build on the node.
 cmake_minimum_required(VERSION 3.22)
-project(xblick_roboception VERSION 0.3.1 LANGUAGES CXX)
+project(xblick_roboception VERSION 0.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,9 +17,9 @@ endif()
 set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib")
 set(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
 
-# Durchblick's 0.5 line (its CMake package accepts its own minor version only): CameraInfo, StaticTransformPublisher,
+# Durchblick's 0.6 line (its CMake package accepts its own minor version only): CameraInfo, StaticTransformPublisher,
 # DiagnosticsPublisher, RVL for depth, ring keys with the host; the point cloud node for the tests
-find_package(xblick 0.5 REQUIRED OPTIONAL_COMPONENTS points)
+find_package(xblick 0.6 REQUIRED OPTIONAL_COMPONENTS points)
 # Roboception's GenICam SDK (RC_GENICAM_API_DIR=<SDK>/lib/rc_genicam_api)
 find_package(RC_GENICAM_API 2.6 REQUIRED)
 # its GenICam libraries (libGCBase_..., beside librc_genicam_api) are needed by librc_genicam_api, which has no RPATH of

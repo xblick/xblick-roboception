@@ -223,7 +223,10 @@ namespace
     void test_node(zenoh::Session& node_session, zenoh::Session& client, int port)
     {
         const CameraImages images = camera_images();
-        Node node(node_session, NodeOptions{.base = "t/rc", .source = "test"}, kStereo);
+        Node node(node_session,
+                  NodeOptions{.base = "t/rc", .source = "test", .left_frame_id = "t_rc_left",
+                              .right_frame_id = "t_rc_right"},
+                  kStereo);
         ImageSubscriber left(client, "t/rc/left", {.transport = Transport::Raw, .camera_info = true});
         ImageSubscriber right(client, "t/rc/right", {.transport = Transport::Raw, .camera_info = true});
         ImageSubscriber depth(client, "t/rc/depth", {.transport = Transport::Raw, .camera_info = true});
@@ -247,16 +250,16 @@ namespace
         to_pixels(bottom_half(images.combined_image()), expected_right.data());
         expect(l->encoding == "rgb8" and l->width == kW and l->height == kH and
                    std::memcmp(l->data(), expected_left.data(), expected_left.size()) == 0 and
-                   l->header.frame_id == "Roboception_LeftCamera",
+                   l->header.frame_id == "t_rc_left",
                "the left image arrives as converted, in the left camera's frame");
         expect(r->width == kW and std::memcmp(r->data(), expected_right.data(), expected_right.size()) == 0 and
-                   r->header.frame_id == "Roboception_RightCamera",
+                   r->header.frame_id == "t_rc_right",
                "the right image arrives, in the right camera's frame");
         std::vector<std::uint16_t> expected_depth(kDW * kDH);
         disparity_to_depth(images.disparity_image(), kStereo, expected_depth.data());
         expect(d->encoding == "16UC1" and d->width == kDW and d->height == kDH and
                    std::memcmp(d->data(), expected_depth.data(), expected_depth.size() * 2) == 0 and
-                   d->header.frame_id == "Roboception_LeftCamera" and
+                   d->header.frame_id == "t_rc_left" and
                    (d->header.stamp.to_ns() - 1000000000LL) % 40000000LL == 0,
                "depth arrives in the left camera's frame with the camera's stamp of its grab");
         std::optional<CameraInfo> ri, di;
@@ -270,24 +273,19 @@ namespace
                "CameraInfo: the right camera's P with the baseline, depth's at the disparity's resolution");
 
         // tf_static: the right camera at +baseline along x in the left camera's frame
+        // on ROS's global /tf_static (xblick 0.6), read with the core's subscriber (transient local)
+        StaticTransformSubscriber tf_static(client, "t/rc");
         std::optional<TFMessage> tf;
-        for (int attempt = 0; attempt < 50 and not tf; ++attempt)
+        for (int attempt = 0; attempt < 100 and not tf; ++attempt)
         {
-            zenoh::Session::GetOptions options;
-            options.timeout_ms = 500;
-            auto replies = client.get(zenoh::KeyExpr("t/rc/tf_static"), "", zenoh::channels::FifoChannel(4),
-                                      std::move(options));
-            for (auto reply = replies.recv(); std::holds_alternative<zenoh::Reply>(reply); reply = replies.recv())
+            tf = tf_static.latest();
+            if (not tf)
             {
-                const auto& got = std::get<zenoh::Reply>(reply);
-                if (got.is_ok())
-                {
-                    tf = TFMessage::deserialize(got.get_ok().get_payload().as_vector());
-                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
             }
         }
         // auto: lookup()'s result is Pose up to Durchblick 0.3.2, RigidTransform from 0.3.3
-        const auto pose = tf ? lookup(*tf, "Roboception_LeftCamera", "Roboception_RightCamera")
+        const auto pose = tf ? lookup(*tf, "t_rc_left", "t_rc_right")
                              : decltype(lookup(*tf, "", "")){};
         expect(pose and pose->translation.x == 0.065 and pose->translation.y == 0.0 and pose->rotation[0] == 1.0,
                "tf_static: the right camera 0.065 m along the left camera's x");
@@ -348,7 +346,7 @@ namespace
             std::fprintf(stderr,
                          "point cloud: %zu of %zu points within 0.6 mm of the SDK's (worst %.3f mm), %zu extra\n",
                          agree, sdk, worst, extra);
-            expect(cloud->width == kDW and cloud->height == kDH and cloud->header.frame_id == "Roboception_LeftCamera",
+            expect(cloud->width == kDW and cloud->height == kDH and cloud->header.frame_id == "t_rc_left",
                    "the cloud is organized as the depth image, in the left camera's frame");
             expect(sdk > 600 and agree == sdk and extra == 0, "every point where the SDK's point cloud has it");
         }

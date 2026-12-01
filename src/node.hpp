@@ -3,7 +3,7 @@
 //   <base>/left         rgb8 (or mono8), the rectified left image
 //   <base>/right        the rectified right image (with IntensityCombined)
 //   <base>/depth        16UC1 [mm] from the disparity image, the left camera at the depth quality's resolution
-//   <base>/tf_static    the right camera's pose in the left camera's frame (the baseline along x)
+//   /tf_static          the right camera's pose in the left camera's frame (the baseline along x)
 //   <base>/diagnostics  diagnostic_msgs/DiagnosticArray from report(): rates, drops, restarts, image age, settings
 //
 // Each image stream carries its CameraInfo (stereo.hpp: rectified, no distortion; the right one with P[3] = -fx t).
@@ -29,8 +29,10 @@ namespace xblick::rc_node
     {
         std::string base = "cam/rc_visard";
         std::string source = "cam";    // in every frame's attachment
-        std::string left_frame_id = "Roboception_LeftCamera";
-        std::string right_frame_id = "Roboception_RightCamera";
+        // the frames: by default named after the stream base, as ROS names a camera's frames after the camera
+        // (main.cpp: armar6/rc_visard -> armar6_rc_visard_left, armar6_rc_visard_right)
+        std::string left_frame_id;
+        std::string right_frame_id;
         std::optional<int> cuda_device;  // also offer CUDA rings on this device
         std::uint32_t slots = 32;  // ring slots per stream (a reader has slots - 1 frame periods)
     };

@@ -81,6 +81,11 @@ namespace xblick::rc_node
         m.o = options;
         m.stereo = stereo;
         m.base = check_name(options.base);
+        if (options.left_frame_id.empty() or options.right_frame_id.empty())
+        {
+            throw std::invalid_argument("xblick-roboception: left_frame_id and right_frame_id must be set (the "
+                                        "program names them after the base, e.g. armar6_rc_visard_left)");
+        }
         // the right camera in the left camera's frame: the baseline along x (both rectified, the same orientation)
         TransformStamped right;
         right.header = {Time::from_ns(wall_ns()), options.left_frame_id};

@@ -24,7 +24,7 @@ tools/check_references.sh                        # the reference check of the CI
 
 Durations: not recorded. Give `ctest` a timeout.
 
-- Needs Durchblick 0.5 (`find_package(xblick 0.5)`; its CMake package needs the CUDA toolkit it was built
+- Needs Durchblick 0.6 (`find_package(xblick 0.6)`; its CMake package needs the CUDA toolkit it was built
   with) and `rc_genicam_api` >= 2.6 (tested 2.8.9).
 - Test `offline`: no camera. The point cloud part runs only when Durchblick has its point cloud node, and needs a GPU.
 
@@ -75,7 +75,8 @@ Durations: not recorded. Give `ctest` a timeout.
 - Base `cam/rc_visard`. Topics: `left`, `right`, `depth`, `tf_static`, `diagnostics`. `points` comes from
   `xblick-points --depth <base>/depth --color <base>/left`.
 - Exposure 12 ms, gain 0 dB, white balance red 1.2 and blue 2.4, colour, depth quality High, 25 fps, PTP on.
-- Frames `Roboception_LeftCamera`, `Roboception_RightCamera`. `source` `cam`. `--cuda-device` unset.
+- Frames `<base>_left`, `<base>_right` (base with `_` for `/`; `armar6/rc_visard`: `armar6_rc_visard_left`).
+  `source` `cam`. `--cuda-device` unset.
 - Zenoh: the PC's router at 127.0.0.1:7447, or `--connect`, `--listen`, `--zenoh-config`.
 - Standalone: `zenohd`, `xblick-roboception --device <id> [--depth-quality High] [--fps 25]`, look with
   `xblick rerun ... --spawn`.

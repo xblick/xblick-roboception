@@ -4,7 +4,7 @@
 //                          [--mono] [--no-right] [--no-depth] [--depth-quality Low|Medium|High|Full]
 //                          [--auto-exposure | --exposure-ms 12] [--gain-db 0]
 //                          [--auto-white-balance | --white-balance 1.2 2.4] [--no-ptp] [--sync-clock]
-//                          [--left-frame-id Roboception_LeftCamera] [--right-frame-id Roboception_RightCamera]
+//                          [--left-frame-id <base>_left] [--right-frame-id <base>_right]
 //                          [--cuda-device 0] [--source cam] [--status-period 5]
 //   xblick-roboception --list   (the devices the SDK sees)
 //
@@ -16,6 +16,7 @@
 // exposure 12 ms, white balance red 1.2, blue 2.4, colour, depth quality High, left, right and depth together. The
 // SDK finds its GenTL producer through GENICAM_GENTL64_PATH. --sync-clock puts the stamps on the host's wall clock
 // without a PTP master: the offset to the camera's clock is measured with TimestampLatch at the start and every second.
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <csignal>
@@ -73,8 +74,11 @@ int main(int argc, char** argv)
     options.add_flag("no-ptp", {.help = "without PTP time synchronisation"});
     options.add_flag("sync-clock", {.help = "stamps on the host's wall clock: the offset to the camera's clock "
                                             "measured with TimestampLatch every second (without a PTP master)"});
-    options.add("left-frame-id", node_defaults.left_frame_id, {.help = "the left camera's frame"});
-    options.add("right-frame-id", node_defaults.right_frame_id, {.help = "the right camera's frame"});
+    options.add("left-frame-id", node_defaults.left_frame_id,
+                {.help = "the left camera's frame (default: the base with _ for /, then _left: "
+                         "armar6_rc_visard_left)"});
+    options.add("right-frame-id", node_defaults.right_frame_id,
+                {.help = "the right camera's frame (default: the base with _ for /, then _right)"});
     options.add_optional("cuda-device", parameter_type::kInteger, {.help = "also offer CUDA rings on this GPU"});
     options.add("source", node_defaults.source, {.help = "the source in every frame's attachment"});
     options.add("status-period", 5.0, {.help = "seconds between the status lines", .parameter = {.unit = "s"}});
@@ -140,8 +144,13 @@ int main(int argc, char** argv)
         NodeOptions n;
         n.base = base;
         n.source = options.text("source");
+        // the frames are the camera's own, named after its base (ROS's model), never after a robot model's node
+        std::string base_frame = base;
+        std::replace(base_frame.begin(), base_frame.end(), '/', '_');
         n.left_frame_id = options.text("left-frame-id");
+        n.left_frame_id = n.left_frame_id.empty() ? base_frame + "_left" : n.left_frame_id;
         n.right_frame_id = options.text("right-frame-id");
+        n.right_frame_id = n.right_frame_id.empty() ? base_frame + "_right" : n.right_frame_id;
         if (options.has_value("cuda-device"))
         {
             n.cuda_device = static_cast<int>(options.integer("cuda-device"));

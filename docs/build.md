@@ -6,7 +6,7 @@ This page lists the dependencies, the build commands and what the test checks.
 
 | Dependency | Version | Note |
 | --- | --- | --- |
-| Durchblick's C++ package | 0.5 (`find_package(xblick 0.5)`) | Its CMake package needs the CUDA toolkit that it was built with. |
+| Durchblick's C++ package | 0.6 (`find_package(xblick 0.6)`) | Its CMake package needs the CUDA toolkit that it was built with. |
 | Roboception's `rc_genicam_api` | 2.6 or newer | Set `RC_GENICAM_API_DIR` to `<SDK>/lib/rc_genicam_api`. |
 | zenoh-c and zenoh-cpp | as Durchblick | |
 

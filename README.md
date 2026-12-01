@@ -20,7 +20,7 @@ The node publishes below one base name. The default base is `cam/rc_visard`.
 | `<base>/left` | image, `rgb8` | The rectified left image. With `--mono` the encoding is `mono8`. |
 | `<base>/right` | image, `rgb8` | The rectified right image. With `--mono` the encoding is `mono8`. |
 | `<base>/depth` | image, `16UC1`, mm | The depth in the left camera's frame. It is 0 where the disparity is invalid. |
-| `<base>/tf_static` | `tf2_msgs/TFMessage` | The pose of the right camera in the left camera's frame. |
+| `/tf_static` | `tf2_msgs/TFMessage` | The pose of the right camera in the left camera's frame. |
 | `<base>/diagnostics` | `diagnostic_msgs/DiagnosticArray` | Rates, image age, drops, restarts and the device's settings, about once a second. |
 
 Every image stream carries its `CameraInfo`. Durchblick's point cloud node computes coloured point clouds from
@@ -31,7 +31,7 @@ models and the stamps.
 
 | Need | For |
 | --- | --- |
-| Durchblick 0.5, C++ package | everything |
+| Durchblick 0.6, C++ package | everything |
 | The CUDA toolkit that Durchblick's package was built with | Durchblick's CMake package |
 | Roboception's `rc_genicam_api` 2.6 or newer | the camera |
 | `GENICAM_GENTL64_PATH` set to the SDK's GenTL producer | finding a device |

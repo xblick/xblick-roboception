@@ -12,7 +12,7 @@ only while a subscriber asks for it.
 | `<base>/left` | `rgb8`, with `--mono`: `mono8` | The rectified left image at the frame rate of the camera. |
 | `<base>/right` | `rgb8`, with `--mono`: `mono8` | The rectified right image. The node takes it from the camera's `IntensityCombined` image. `--no-right` turns it off. |
 | `<base>/depth` | `16UC1`, mm | The depth in the left camera's frame. It is 0 where the disparity is invalid. `--no-depth` turns it off. |
-| `<base>/tf_static` | `tf2_msgs/TFMessage` | The pose of the right camera in the left camera's frame, which is the baseline along x. |
+| `/tf_static` | `tf2_msgs/TFMessage` | The pose of the right camera in the left camera's frame, which is the baseline along x. |
 | `<base>/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `roboception`, about once a second. |
 
 ### Depth

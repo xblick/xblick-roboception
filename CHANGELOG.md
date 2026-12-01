@@ -2,6 +2,18 @@
 
 *The node's [overview](README.md). Versions before 0.3.0 are described in the git history only.*
 
+* **0.4.0** (prepared, not released) Durchblick 0.6 (`find_package(xblick 0.6)`) and the camera's own frames.
+
+  Every topic is in the format of ROS 2 Lyrical on `rmw_zenoh`, and a node of 0.6 exchanges no data with programs
+  of 0.5. The right camera's pose goes to ROS's global `/tf_static` (was `<base>/tf_static`), the status to
+  `/diagnostics` with the camera as its `hardware_id`.
+
+  The frames are the camera's own, named after the base as ROS names a camera's frames: `--left-frame-id` and
+  `--right-frame-id` default to `<base>_left` and `<base>_right` with `_` for `/` (`armar6/rc_visard`:
+  `armar6_rc_visard_left`, `armar6_rc_visard_right`; were `Roboception_LeftCamera`, `Roboception_RightCamera`, the
+  nodes of the robot model). The robot's bridge links them to the robot model. The library's `NodeOptions` has no
+  default frames any more: a program sets both, and `Node` refuses empty ones.
+
 * **0.3.1** Two defaults change: the base name and the `source` label.
 
   The default base name is `cam/rc_visard`, no longer `robot/rc_visard`, so that the default fits any
