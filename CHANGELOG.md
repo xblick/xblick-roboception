@@ -9,8 +9,8 @@
   `/diagnostics` with the camera as its `hardware_id`.
 
   The frames are the camera's own, named after the base as ROS names a camera's frames: `--left-frame-id` and
-  `--right-frame-id` default to `<base>_left` and `<base>_right` with `_` for `/` (`armar6/rc_visard`:
-  `armar6_rc_visard_left`, `armar6_rc_visard_right`; were `Roboception_LeftCamera`, `Roboception_RightCamera`, the
+  `--right-frame-id` default to `<base>_left` and `<base>_right` with `_` for `/` (`robot/rc_visard`:
+  `robot_rc_visard_left`, `robot_rc_visard_right`; were `Roboception_LeftCamera`, `Roboception_RightCamera`, the
   nodes of the robot model). The robot's bridge links them to the robot model. The library's `NodeOptions` has no
   default frames any more: a program sets both, and `Node` refuses empty ones.
 

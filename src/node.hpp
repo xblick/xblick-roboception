@@ -30,7 +30,7 @@ namespace xblick::rc_node
         std::string base = "cam/rc_visard";
         std::string source = "cam";    // in every frame's attachment
         // the frames: by default named after the stream base, as ROS names a camera's frames after the camera
-        // (main.cpp: armar6/rc_visard -> armar6_rc_visard_left, armar6_rc_visard_right)
+        // (main.cpp: robot/rc_visard -> robot_rc_visard_left, robot_rc_visard_right)
         std::string left_frame_id;
         std::string right_frame_id;
         std::optional<int> cuda_device;  // also offer CUDA rings on this device

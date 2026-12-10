@@ -20,8 +20,8 @@ of `src/main.cpp` is the source of this page. The program stops with an error at
 | `--white-balance RED BLUE` | `1.2 2.4` | The white balance ratios for red and blue. It excludes `--auto-white-balance`. |
 | `--no-ptp` | off, PTP on | Turn PTP (`GevIEEE1588`) off. |
 | `--sync-clock` | off | Put the stamps on the host's wall clock without a PTP master. The node measures the offset to the camera's clock with `TimestampLatch` at the start and every second ([streams.md](streams.md#stamps)). |
-| `--left-frame-id NAME` | `<base>_left`, the base with `_` for `/` (`armar6_rc_visard_left`) | The frame of `left` and `depth`. |
-| `--right-frame-id NAME` | `<base>_right` (`armar6_rc_visard_right`) | The frame of `right`. |
+| `--left-frame-id NAME` | `<base>_left`, the base with `_` for `/` (`robot_rc_visard_left`) | The frame of `left` and `depth`. |
+| `--right-frame-id NAME` | `<base>_right` (`robot_rc_visard_right`) | The frame of `right`. |
 | `--cuda-device N` | none | Also offer CUDA rings on this GPU, for readers on the GPU. |
 | `--source NAME` | `cam` | The `source` field in the attachment of every frame. |
 | `--status-period SECONDS` | `5` | The period of the status line on the terminal. |

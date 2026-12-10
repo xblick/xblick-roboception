@@ -76,7 +76,7 @@ int main(int argc, char** argv)
                                             "measured with TimestampLatch every second (without a PTP master)"});
     options.add("left-frame-id", node_defaults.left_frame_id,
                 {.help = "the left camera's frame (default: the base with _ for /, then _left: "
-                         "armar6_rc_visard_left)"});
+                         "robot_rc_visard_left)"});
     options.add("right-frame-id", node_defaults.right_frame_id,
                 {.help = "the right camera's frame (default: the base with _ for /, then _right)"});
     options.add_optional("cuda-device", parameter_type::kInteger, {.help = "also offer CUDA rings on this GPU"});
